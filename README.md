@@ -24,6 +24,7 @@ module "guardduty" {
   enable_s3_protection         = true
   enable_kubernetes_protection = true
   enable_malware_protection    = true
+  enable_ebs_malware_protection = false
   enable_snapshot_retention    = true
   finding_publishing_frequency = "FIFTEEN_MINUTES"
   filter_config = [{
@@ -88,6 +89,7 @@ module "delegated_admin" {
   enable_s3_protection         = true
   enable_kubernetes_protection = true
   enable_malware_protection    = true
+  enable_ebs_malware_protection = false
 }
 
 module "guardduty_detector" {
@@ -98,6 +100,7 @@ module "guardduty_detector" {
   enable_s3_protection         = true
   enable_kubernetes_protection = true
   enable_malware_protection    = true
+  enable_ebs_malware_protection = false
   enable_snapshot_retention    = true
   finding_publishing_frequency = "FIFTEEN_MINUTES"
   tags                         = {}
@@ -188,6 +191,7 @@ module "guardduty_detector" {
 | <a name="input_enable_kubernetes_protection"></a> [enable\_kubernetes\_protection](#input\_enable\_kubernetes\_protection) | Configure and enable Kubernetes audit logs as a data source for Kubernetes protection. Defaults to `true`. | `bool` | `true` | no |
 | <a name="input_enable_lambda_protection"></a> [enable\_lambda\_protection](#input\_enable\_lambda\_protection) | Configure and enable Lambda protection. Defaults to `true`. | `bool` | `true` | no |
 | <a name="input_enable_malware_protection"></a> [enable\_malware\_protection](#input\_enable\_malware\_protection) | Configure and enable Malware Protection as data source for EC2 instances with findings for the detector. Defaults to `true`. | `bool` | `true` | no |
+| <a name="input_enable_ebs_malware_protection"></a> [enable\_ebs\_malware\_protection](#input\_enable\_ebs\_malware\_protection) | Enable GuardDuty EBS malware protection (EBS\_MALWARE\_PROTECTION detector feature). Defaults to `false`. | `bool` | `false` | no |
 | <a name="input_enable_rds_protection"></a> [enable\_rds\_protection](#input\_enable\_rds\_protection) | Configure and enable RDS protection. Defaults to `true`. | `bool` | `true` | no |
 | <a name="input_enable_s3_protection"></a> [enable\_s3\_protection](#input\_enable\_s3\_protection) | Configure and enable S3 protection. Defaults to `true`. | `bool` | `true` | no |
 | <a name="input_enable_snapshot_retention"></a> [enable\_snapshot\_retention](#input\_enable\_snapshot\_retention) | Enable EBS Snaptshot retention for 30 days, if any Findings exists. Defaults to `false`. | `bool` | `false` | no |
